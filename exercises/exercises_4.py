@@ -162,10 +162,19 @@ class Point:
     def y(self):
         return self._y
 
-    @y.setter
-    def y(self, _):
+    #@y.setter
+    #def y(self, _):
         # Podemos decidir por ejemplo que el aributo x sea inmutable
-        raise AttributeError("El atributo `y` es inmutable")
+      #  raise AttributeError("El atributo `y` es inmutable")
+    
+    
+def add_points(p1, p2):
+        #suma dos objetos y retorna nuevo point con la suma coordenadas de ambos
+
+
+
+    return Point(p1.x + p2.x , p1.y + p2.y)
+
 
 
 p7 = Point(1, 2)
@@ -174,6 +183,11 @@ p7.x = 2  #          Podemos hacer esta asignación gracias a @x.setter
 # p7.y = 4  #         Esto arroja un AttributeError, ya que "y" es inmutable.
 print(p7.x)  # -> 1 Podemos obtener el valor de x gracias a @property
 
+p1 = Point(1,2)
+p2 = Point(3,4)
+p3 = add_points(p1, p2)
+
+print(f"{p3.x} , {p3.y}")
 # Atributos de Módulo
 
 __all__ = ["print_module_attrs"]
@@ -201,3 +215,24 @@ Consignas:
 2. Cree una función con el nombre `add_points` que sume dos objetos de tipo `Point`,
     debe retornar un nuevo objeto Point, con la suma de las coordenadas x e y.
 """
+
+class Person:
+    def __init__(self, first_name, last_name, age):
+        self.first_name = first_name
+        self.last_name = last_name
+        self.age = age
+
+    @property
+    def full_name(self):
+        return f"{self.first_name} {self.last_name}"
+        
+
+    def greet(self):
+        return f"Hola, mi nombre es {self.full_name} y tengo {self.age} años"
+
+            
+p = Person("juan" , "Perez" , 30)
+
+print(p.greet())
+
+

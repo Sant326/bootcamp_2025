@@ -19,7 +19,10 @@ import os
 
 import numpy as np
 import pandas as pd
+#import matplotlib
+# matplotlib.use('agg') 
 import matplotlib.pyplot as plt
+
 
 
 # Ruta al dataset (relativa al directorio del archivo)
@@ -32,6 +35,7 @@ DATASET_PATH = os.path.join(_current_dir, "exercises_5_data", "dataset.csv")
 
 
 def numpy_ejercicio_1(arr: np.ndarray) -> float:
+    a= np.mean(arr)
     """
     Ejercicio 1: Calcula la media (promedio) de un array de numpy.
 
@@ -44,13 +48,16 @@ def numpy_ejercicio_1(arr: np.ndarray) -> float:
     Returns:
         float: La media de todos los elementos del array
     """
-    return 0.0
+    return a
 
+arreg = np.array([[1,2,3],[4,5,6]])
 
+numpy_ejercicio_1(arreg)
 def numpy_ejercicio_2(arr: np.ndarray) -> np.ndarray:
+    arreg_unidim = np.array([0,1,2,3,4,5,6,7,8,9])
     """
     Ejercicio 2: Crea un array de numpy con valores del 0 al 9 (inclusive).
-
+    
     Debe usar np.arange() o np.array() para crear un array unidimensional
     con los valores [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].
 
@@ -60,10 +67,16 @@ def numpy_ejercicio_2(arr: np.ndarray) -> np.ndarray:
     Returns:
         np.ndarray: Array con valores del 0 al 9
     """
-    return np.array([])
+    return arreg_unidim
 
 
 def numpy_ejercicio_3(arr: np.ndarray) -> tuple[int, int]:
+   # arreg= np.arange(1, 6, 1, dtype= float)
+    #arreg = np.array([1,2,3,4,5])
+    #arr_shape = arreg.shape
+
+    #arr_tupshape = tuple(arr_shape)
+
     """
     Ejercicio 3: Obtiene la forma (shape) de un array de numpy.
 
@@ -76,10 +89,12 @@ def numpy_ejercicio_3(arr: np.ndarray) -> tuple[int, int]:
     Returns:
         tuple: Tupla con las dimensiones del array (filas, columnas)
     """
-    return (0, 0)
+    return arr.shape
 
 
 def numpy_ejercicio_4(arr: np.ndarray) -> np.ndarray:
+    #filtro = arr > 5
+    #arr_filtradonumpy = arr[filtro]
     """
     Ejercicio 4: Filtra un array para obtener solo los valores mayores a un umbral.
 
@@ -92,10 +107,11 @@ def numpy_ejercicio_4(arr: np.ndarray) -> np.ndarray:
     Returns:
         np.ndarray: Array filtrado con solo los valores mayores a 5
     """
-    return np.array([])
+    return arr[arr > 5]
 
 
 def numpy_ejercicio_5(arr1: np.ndarray, arr2: np.ndarray) -> np.ndarray:
+    suma = np.add(arr1,arr2)
     """
     Ejercicio 5: Suma elemento a elemento dos arrays de numpy.
 
@@ -109,10 +125,11 @@ def numpy_ejercicio_5(arr1: np.ndarray, arr2: np.ndarray) -> np.ndarray:
     Returns:
         np.ndarray: Array resultante de la suma elemento a elemento
     """
-    return np.array([])
+    return suma
 
 
 def numpy_ejercicio_6(arr: np.ndarray) -> np.ndarray:
+    arr3x4=arr.reshape(3, 4)
     """
     Ejercicio 6: Reshape un array unidimensional a una matriz 2D.
 
@@ -125,10 +142,21 @@ def numpy_ejercicio_6(arr: np.ndarray) -> np.ndarray:
     Returns:
         np.ndarray: Array reshapeado a matriz 2D (3 filas x 4 columnas)
     """
-    return np.array([])
+    return arr3x4
 
 
 def numpy_ejercicio_7(arr: np.ndarray) -> dict[str, float]:
+    media = arr.mean()
+    desvstand= arr.std()
+    min = arr.min()
+    max = arr.max()
+
+    dicc= {"media" : media ,
+           "desviacion" : desvstand ,
+           "minimo" : min,
+           "maximo" : max
+           }
+    
     """
     Ejercicio 7: Calcula múltiples estadísticas de un array.
 
@@ -142,7 +170,7 @@ def numpy_ejercicio_7(arr: np.ndarray) -> dict[str, float]:
     Returns:
         dict: Diccionario con las estadísticas calculadas
     """
-    return {}
+    return dicc
 
 
 # -----------------------------------------------------------------------------
@@ -151,6 +179,7 @@ def numpy_ejercicio_7(arr: np.ndarray) -> dict[str, float]:
 
 
 def pandas_ejercicio_1() -> pd.DataFrame:
+    df = pd.read_csv('./exercises/exercises_5_data/dataset.csv')
     """
     Ejercicio 1: Carga el dataset CSV en un DataFrame de pandas.
 
@@ -160,10 +189,13 @@ def pandas_ejercicio_1() -> pd.DataFrame:
     Returns:
         pd.DataFrame: DataFrame con los datos del CSV
     """
-    return pd.DataFrame()
+    return df
 
 
 def pandas_ejercicio_2(df: pd.DataFrame) -> int:
+
+    datframe1 = df.shape
+    datframefilas = datframe1[0]
     """
     Ejercicio 2: Obtiene el número de filas y columnas del DataFrame.
 
@@ -176,10 +208,11 @@ def pandas_ejercicio_2(df: pd.DataFrame) -> int:
     Returns:
         int: Número de filas en el DataFrame
     """
-    return 0
+    return datframefilas
 
 
 def pandas_ejercicio_3(df: pd.DataFrame) -> pd.Series:
+    dfcolumna = df['producto']
     """
     Ejercicio 3: Obtiene una columna específica del DataFrame.
 
@@ -192,10 +225,13 @@ def pandas_ejercicio_3(df: pd.DataFrame) -> pd.Series:
     Returns:
         pd.Series: Serie con los valores de la columna 'producto'
     """
-    return pd.Series()
+    return dfcolumna
 
 
 def pandas_ejercicio_4(df: pd.DataFrame) -> pd.DataFrame:
+    mascara = df['cantidad'] > 5
+    df_filtrado = df[mascara]
+
     """
     Ejercicio 4: Filtra el DataFrame para obtener solo filas que cumplan una condición.
 
@@ -208,10 +244,11 @@ def pandas_ejercicio_4(df: pd.DataFrame) -> pd.DataFrame:
     Returns:
         pd.DataFrame: DataFrame filtrado con solo las filas donde cantidad > 5
     """
-    return pd.DataFrame()
+    return df_filtrado
 
 
 def pandas_ejercicio_5(df: pd.DataFrame) -> float:
+    promedio = df['total'].mean()
     """
     Ejercicio 5: Calcula el promedio de una columna numérica.
 
@@ -223,10 +260,12 @@ def pandas_ejercicio_5(df: pd.DataFrame) -> float:
     Returns:
         float: Promedio de los valores en la columna 'total'
     """
-    return 0.0
+    return promedio
 
 
 def pandas_ejercicio_6(df: pd.DataFrame) -> pd.DataFrame:
+    dftotalcategoria = df.groupby(['categoria'])['total'].sum().reset_index()
+    
     """
     Ejercicio 6: Agrupa datos y calcula estadísticas por grupo.
 
@@ -239,10 +278,12 @@ def pandas_ejercicio_6(df: pd.DataFrame) -> pd.DataFrame:
     Returns:
         pd.DataFrame: DataFrame con los resultados del groupby (categoria y suma de total)
     """
-    return pd.DataFrame()
+    return dftotalcategoria
 
-
+#print(pandas_ejercicio_6(df))
 def pandas_ejercicio_7(df: pd.DataFrame) -> pd.DataFrame:
+
+    dfordenado = df.sort_values(['total'], ascending=False)
     """
     Ejercicio 7: Ordena el DataFrame por una columna en orden descendente.
 
@@ -255,7 +296,7 @@ def pandas_ejercicio_7(df: pd.DataFrame) -> pd.DataFrame:
     Returns:
         pd.DataFrame: DataFrame ordenado por 'total' de mayor a menor
     """
-    return pd.DataFrame()
+    return dfordenado
 
 
 # -----------------------------------------------------------------------------
@@ -264,6 +305,12 @@ def pandas_ejercicio_7(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def matplotlib_ejercicio_1(x: list[float], y: list[float]) -> None:
+    plt.plot(x , y)
+
+    plt.xlabel(r'$x$', fontsize=18)
+    plt.ylabel(r'$y$', fontsize=18)
+    plt.title("$Lineal-x-y$", fontsize=16)
+    plt.show()
     """
     Ejercicio 1: Crea un gráfico de línea básico.
 
@@ -274,10 +321,17 @@ def matplotlib_ejercicio_1(x: list[float], y: list[float]) -> None:
         x: Lista de valores para el eje X
         y: Lista de valores para el eje Y
     """
-    pass
+    
 
 
 def matplotlib_ejercicio_2(x: list[float], y: list[float]) -> None:
+    plt.plot(x , y , linewidth=4)
+
+    plt.xlabel(r'$x$')
+    plt.ylabel(r'$y$')
+    plt.title("$Lineal-x-y$")
+    plt.show()
+   
     """
     Ejercicio 2: Crea un gráfico de línea con título y etiquetas de ejes.
 
@@ -289,10 +343,13 @@ def matplotlib_ejercicio_2(x: list[float], y: list[float]) -> None:
         x: Lista de valores para el eje X
         y: Lista de valores para el eje Y
     """
-    pass
+    
 
 
 def matplotlib_ejercicio_3(values: list[float], labels: list[str]) -> None:
+
+    plt.bar(labels, values)
+    plt.show()
     """
     Ejercicio 3: Crea un gráfico de barras.
 
@@ -303,10 +360,12 @@ def matplotlib_ejercicio_3(values: list[float], labels: list[str]) -> None:
         values: Lista de valores para las barras
         labels: Lista de etiquetas para cada barra
     """
-    pass
+    
 
 
 def matplotlib_ejercicio_4(values: list[float]) -> None:
+    plt.hist(values)
+    plt.show()
     """
     Ejercicio 4: Crea un histograma.
 
@@ -316,10 +375,14 @@ def matplotlib_ejercicio_4(values: list[float]) -> None:
     Args:
         values: Lista de valores para el histograma
     """
-    pass
+    
 
 
 def matplotlib_ejercicio_5(x: list[float], y1: list[float], y2: list[float]) -> None:
+    plt.plot(x,y1)
+    plt.plot(x,y2)
+    plt.legend("grafico bilineal")
+    plt.show()
     """
     Ejercicio 5: Crea un gráfico con múltiples líneas.
 
@@ -331,10 +394,17 @@ def matplotlib_ejercicio_5(x: list[float], y1: list[float], y2: list[float]) -> 
         y1: Lista de valores para la primera línea
         y2: Lista de valores para la segunda línea
     """
-    pass
+    
 
 
 def matplotlib_ejercicio_6(df: pd.DataFrame) -> None:
+    dftotalcategoria = df.groupby(['categoria'])['total'].sum().reset_index()
+    plt.bar(dftotalcategoria['categoria'], dftotalcategoria['total'])
+    plt.title('$total agrupado por categoria$')
+    plt.xlabel(r'$categorias$')
+    plt.ylabel(r'$totales$')
+    plt.show()
+
     """
     Ejercicio 6: Crea un gráfico de barras desde un DataFrame de pandas.
 
@@ -345,10 +415,27 @@ def matplotlib_ejercicio_6(df: pd.DataFrame) -> None:
     Args:
         df: DataFrame de pandas con columnas 'categoria' y 'total'
     """
-    pass
+    
 
 
 def matplotlib_ejercicio_7(df: pd.DataFrame) -> None:
+    # Método directo de Pandas (automático)
+    plt.figure(figsize=(10, 6))
+    scatter = df.plot.scatter(x='cantidad', 
+                         y='total', 
+                         
+                         colormap='Set1',
+                         s=df['cantidad']*15,
+                         alpha=0.8,
+                         edgecolors='black')
+
+    plt.title("Cantidad vs Total" , fontsize=16, fontweight='bold')
+    plt.xlabel("Cantidad", fontsize=12, fontweight='bold')
+    plt.ylabel("Total", fontsize=12, fontweight='bold')
+    plt.grid(True, alpha=0.3)
+    plt.tight_layout()
+    plt.show()
+
     """
     Ejercicio 7: Crea un gráfico de dispersión (scatter plot) con personalización.
 
@@ -358,4 +445,4 @@ def matplotlib_ejercicio_7(df: pd.DataFrame) -> None:
     Args:
         df: DataFrame de pandas con columnas 'cantidad' y 'total'
     """
-    pass
+    

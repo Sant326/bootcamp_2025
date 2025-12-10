@@ -8,7 +8,7 @@ luego ejecute los test, para verificar las soluciones.
 
 # By convention, import statements should be at the top of the file
 # We will use this later
-from copy import deepcopy
+from copy import deepcopy 
 
 # Mutable vs Immutable
 
@@ -146,13 +146,64 @@ map = {"key1": "value1", "key2": "value2", "key3": "value3"}
 
 def lazy_map(key):
     # FIXME:
-    return map[key]  # This will raise a KeyError if the key does not exist
+     valor = None
+     for x, y in map.items():
+        if key == x:
+            valor = map[x]
+            break
+        
+     return valor
+ # This will raise a KeyError if the key does not exist
 
 
 print(lazy_map("key1"))
-
+print(lazy_map("key4"))
 # This will raise a KeyError
 # print(lazy_map("key4"))
+
+def get_first_element(lista):
+    primer = None
+    if lista:
+        primer = lista[0]
+    return primer
+
+def make_dict(claves , valores):
+    dicc = {}
+    for clave , valor in zip(claves , valores):
+        dicc[clave]= valor
+
+    return dicc
+
+def reset_price(diccionario , indice):
+    for clave ,valor in diccionario.items():
+        diccionario[clave][indice] = 0
+
+    return diccionario
+                
+
+def backup_prices(diccionario):
+    diccionario2 = deepcopy(diccionario)
+    clave_nueva = "prices_origin"
+    lista_original = diccionario.get("prices", [])
+    diccionario2[clave_nueva]= lista_original
+    return diccionario2
+    
+
+
+            
+
+    
+
+  
+        
+
+
+
+    
+            
+
+
+
 
 # -----------------------------------------------------------------------------
 
@@ -178,3 +229,16 @@ Consignas:
         "prices_origin" con la lista de precios original.
 
 """
+"""
+def lazy_map(key)  -> str:
+ """   
+   
+
+
+
+
+
+
+     
+
+

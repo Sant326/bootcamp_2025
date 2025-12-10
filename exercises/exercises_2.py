@@ -23,7 +23,12 @@ def mas_ejercicios() -> Any:
     # si `valor` es menor a 10, y "mayor o igual a 10" en caso contrario.
     # Debe usar un `if` para resolverlo, sin usar `else`.
     def a(valor: int) -> str:
-        return ""
+        if valor < 10:
+            resultado =  "menor a 10"
+        if valor >= 10:
+            resultado =  "mayor o igual a 10"
+
+        return resultado
 
     yield a
 
@@ -31,7 +36,12 @@ def mas_ejercicios() -> Any:
     # entre `valor1` y `valor2`. Si los valores son iguales, debe devolver 0.
     # Debe usar al menos un `if` y un `else` para resolverlo.
     def b(valor1: int, valor2: int) -> int:
-        return 0
+        if valor1 > valor2:
+            return valor1
+        elif valor2 > valor1:
+            return valor2
+        else:
+            return 0
 
     yield b
 
@@ -54,7 +64,12 @@ def mas_ejercicios() -> Any:
     # a 10, 1 si `valor` es igual a 10 y 2 si `valor` es mayor a 10. Debe usar
     # un `if`, un `elif` y un `else` para resolverlo.
     def c(valor: int) -> int:
-        return 0
+        if valor < 10:
+            return 0
+        elif valor > 10:
+            return 2
+        else:
+            return 1
 
     yield c
 
@@ -62,7 +77,12 @@ def mas_ejercicios() -> Any:
     # números enteros menores a `valor`. Debe usar un `for` con un range para
     # resolverlo.
     def d(valor: int) -> int:
-        return 0
+        res = 0
+        for x in range(valor):
+            res = res + x 
+        return res    
+            
+        
 
     yield d
 
@@ -71,8 +91,18 @@ def mas_ejercicios() -> Any:
     # sume los números impares. Debe usar un `while` y un `if`combinado con la
     # palabra clave `continue` para resolverlo. (CUIDADO CON LOS BUCLES INFINITOS).
     def e(valor: int, solo_impares: bool) -> int:
-        return 0
+      x= 0
+      res = 0
+    
+      while x < valor-1:
+        x += 1
+        if solo_impares and x % 2 == 0:
+            continue  # Si solo impares y x es par, salta a la siguiente iteración
+        
+            
+        res = res + x
 
+      return res
     yield e
 
     # Ejercicio 6: Modifique esta función para que devuelva el texto correspondiente
@@ -80,8 +110,20 @@ def mas_ejercicios() -> Any:
     # `valor` no está en el rango de 1 a 5, debe devolver "no encontrado". Debe usar
     # un diccionario para resolverlo.
     def f(valor: int) -> str:
-        return ""
-
+        dicc = {1: "uno", 2: "dos", 3: "tres", 4: "cuatro", 5: "cinco"}
+        match valor:
+            case 1:
+                return dicc[1]
+            case 2:
+                return dicc[2]
+            case 3:
+                return dicc[3]
+            case 4:
+                return dicc[4]
+            case 5:
+                return dicc[5]
+            case _:
+                return "no encontrado"
     yield f
 
     # Ejercicio 7: Modifique esta función para que devuelva el texto correspondiente
@@ -89,6 +131,19 @@ def mas_ejercicios() -> Any:
     # lo está, debe devolver "valor no soportado". Debe usar `match` en combinación
     # con la función `f` (del ejercicio anterior) para resolverlo.
     def g(valor: int) -> str:
-        return ""
+        dicc = {1: "uno", 2: "dos", 3: "tres", 4: "cuatro", 5: "cinco"}
+        match valor:
+            case 1:
+                return dicc[valor]
+            case 2:
+                return dicc[valor]
+            case 3:
+                return dicc[valor]
+            case 4:
+                return dicc[valor]
+            case 5:
+                return dicc[valor]
+            case _:
+                return "valor no soportado"
 
     yield g
